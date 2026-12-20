@@ -40,11 +40,17 @@ public class SettingsActivity extends Activity {
 
         toggle = new Button(this);
 
+        TextView caffeine = new TextView(this);
+        caffeine.setPadding(0, pad, 0, 0);
+        caffeine.setText("Caffeine tile: each tap moves through 5, 15, 30 and 60 min, then off. "
+                + "Turning the screen off also ends it.");
+
         root.addView(levelLabel);
         root.addView(level);
         root.addView(warmthLabel);
         root.addView(warmth);
         root.addView(toggle);
+        root.addView(caffeine);
         setContentView(root);
 
         level.setOnSeekBarChangeListener(new Listener("level", Dim.LEVEL_MIN));

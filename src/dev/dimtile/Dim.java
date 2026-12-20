@@ -4,9 +4,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.provider.Settings;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.util.Locale;
 
 /** Shared state and the root call. set() blocks: call it off the main thread. */
@@ -68,22 +65,7 @@ final class Dim {
     }
 
     private static boolean runSu(String cmd) {
-        try {
-            Process p = new ProcessBuilder("su").redirectErrorStream(true).start();
-            OutputStream os = p.getOutputStream();
-            os.write((cmd + "\nexit\n").getBytes("UTF-8"));
-            os.flush();
-            os.close();
-            BufferedReader in = new BufferedReader(new InputStreamReader(p.getInputStream(), "UTF-8"));
-            StringBuilder out = new StringBuilder();
-            String line;
-            while ((line = in.readLine()) != null) {
-                out.append(line).append('\n');
-            }
-            int rc = p.waitFor();
-            return rc == 0 && out.indexOf("Result: Parcel") >= 0 && out.indexOf("Error") < 0;
-        } catch (Exception e) {
-            return false;
-        }
+        String out = Root.run(cmd);
+        return out != null && out.contains("Result: Parcel") && !out.contains("Error");
     }
 }
